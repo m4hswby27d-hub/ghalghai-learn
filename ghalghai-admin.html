@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghalghai Academy Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef6ef;color:#183b2b;font-family:Arial,sans-serif;padding:24px}
+main{max-width:680px;margin:35px auto;background:#fff;border:1px solid #d5e5d8;border-radius:20px;padding:28px;box-shadow:0 12px 35px #173c2415}
+.brand{font-size:13px;letter-spacing:1.8px;font-weight:bold;color:#428458}h1{margin:10px 0 6px;font-size:27px}.intro{color:#607767;line-height:1.5}
+label{display:block;font-weight:bold;font-size:14px;margin:17px 0 7px}
+input,select{width:100%;padding:13px;border:1px solid #cbdccf;border-radius:10px;font-size:16px;background:#fff;color:#183b2b}
+button{border:0;border-radius:10px;padding:14px 18px;background:#247447;color:#fff;font-size:15px;font-weight:bold;cursor:pointer;margin-top:20px}
+.notice{background:#fff7df;border:1px solid #f0dfaa;border-radius:12px;padding:13px;color:#705b24;font-size:13px;line-height:1.5;margin:20px 0}
+.result{display:none;margin-top:20px;padding:16px;border-radius:12px;background:#edf8ef;border:1px solid #cde5d2;line-height:1.7}
+small{display:block;color:#718276;margin-top:6px}
+</style>
+</head>
+<body>
+<main>
+ <div class="brand">GHALGHAI LEARN</div>
+ <h1>Ghalghai Academy Admin</h1>
+ <p class="intro">Макет панели главного администратора для подготовки нового аккаунта.</p>
+ <form id="create">
+  <label for="login">Логин</label>
+  <input id="login" required placeholder="Например, ingush_student1">
+  <small>Логин назначает администратор вручную.</small>
+  <label for="role">Роль пользователя</label>
+  <select id="role"><option value="Ученик">Ученик</option><option value="Учитель">Учитель</option></select>
+  <label for="password">Временный пароль</label>
+  <input id="password" type="password" minlength="8" required placeholder="Не менее 8 символов" autocomplete="new-password">
+  <button type="submit">Подготовить данные аккаунта</button>
+ </form>
+ <div class="result" id="result" aria-live="polite"></div>
+ <div class="notice"><b>Важно:</b> это только внешний макет. Он не создаёт настоящие аккаунты и не сохраняет пароли. Чтобы выдавать рабочие логины и безопасно хранить пароли, нужно подключить серверную авторизацию и базу данных. Не загружай реальные пароли в этот HTML-файл и не отправляй их в открытом виде.</div>
+</main>
+<script>
+document.getElementById('create').addEventListener('submit',function(e){
+ e.preventDefault();
+ const login=document.getElementById('login').value.trim();
+ const role=document.getElementById('role').value;
+ const password=document.getElementById('password').value;
+ if(password.length<8){return;}
+ const out=document.getElementById('result');
+ out.textContent='Макет заполнен. Логин: '+login+' · Роль: '+role+'. Настоящий аккаунт пока не создан — требуется подключение защищённого сервера.';
+ out.style.display='block';
+});
+</script>
+</body>
+</html>
